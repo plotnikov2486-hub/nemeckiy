@@ -42,9 +42,8 @@ nav.разделы a.с-фото {
   justify-content: stretch; align-items: stretch;
   background: #fdf9f4 !important;
 }
-nav.разделы a.с-фото::before {
-  content: ""; display: block; position: static; inset: auto; opacity: 1;
-  margin: 8px; height: clamp(105px, 16vw, 150px);
-  background: var(--section-art) center / contain no-repeat;
+nav.разделы a.с-фото > img {
+  display: block; width: calc(100% - 16px); min-width: 0;
+  height: clamp(105px, 16vw, 150px); margin: 8px; object-fit: contain;
 }
 nav.разделы a.с-фото span { align-self: stretch; }

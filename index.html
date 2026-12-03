@@ -40,18 +40,18 @@
 </div>
 <div class="сводка" id="сводка"></div>
 <nav class="разделы" id="разделы" aria-label="Разделы сайта">
-  <a href="#claude" class="главный с-фото" style="--section-art:url(img/sections/claude.webp)"><span>Уроки от ИИ</span></a>
-  <a href="#dasha" class="главный с-фото" id="менюДаша" style="--section-art:url(img/sections/dasha.webp)"><span>Уроки с Дашей</span></a>
-  <a href="zubr.html" class="с-фото" style="--section-art:url(img/sections/zubr.webp)"><span>ЗУБР</span></a>
-  <a href="pravila.html" class="с-фото" style="--section-art:url(img/sections/pravila.webp)"><span>Правила</span></a>
-  <a href="tablichki.html" class="с-фото" style="--section-art:url(img/sections/glagoly.webp)"><span>Таблицы</span></a>
-  <a href="slushat.html" class="с-фото" style="--section-art:url(img/sections/slushat.webp)"><span>Слушаем</span></a>
-  <a href="chitaem.html" class="с-фото" style="--section-art:url(img/sections/chitaem.webp)"><span>Читаем</span></a>
-  <a href="igry.html" class="с-фото" style="--section-art:url(img/sections/igry.webp)"><span>Игры</span></a>
-  <a href="ekzameny.html" class="с-фото" style="--section-art:url(img/sections/ekzameny.webp)"><span>Экзамены</span></a>
-  <a href="testy.html" class="с-фото" style="--section-art:url(img/sections/testy.webp)"><span>Тесты врачей</span></a>
-  <a href="itog.html" class="с-фото" style="--section-art:url(img/sections/itog.webp)"><span>Итоговый тест</span></a>
-  <a href="stat.html" class="с-фото" style="--section-art:url(img/sections/stat.webp)"><span>Статистика</span></a>
+  <a href="#claude" class="главный с-фото"><img src="img/sections/claude.webp" alt=""><span>Уроки от ИИ</span></a>
+  <a href="#dasha" class="главный с-фото" id="менюДаша"><img src="img/sections/dasha.webp" alt=""><span>Уроки с Дашей</span></a>
+  <a href="zubr.html" class="с-фото"><img src="img/sections/zubr.webp" alt=""><span>ЗУБР</span></a>
+  <a href="pravila.html" class="с-фото"><img src="img/sections/pravila.webp" alt=""><span>Правила</span></a>
+  <a href="tablichki.html" class="с-фото"><img src="img/sections/glagoly.webp" alt=""><span>Таблицы</span></a>
+  <a href="slushat.html" class="с-фото"><img src="img/sections/slushat.webp" alt=""><span>Слушаем</span></a>
+  <a href="chitaem.html" class="с-фото"><img src="img/sections/chitaem.webp" alt=""><span>Читаем</span></a>
+  <a href="igry.html" class="с-фото"><img src="img/sections/igry.webp" alt=""><span>Игры</span></a>
+  <a href="ekzameny.html" class="с-фото"><img src="img/sections/ekzameny.webp" alt=""><span>Экзамены</span></a>
+  <a href="testy.html" class="с-фото"><img src="img/sections/testy.webp" alt=""><span>Тесты врачей</span></a>
+  <a href="itog.html" class="с-фото"><img src="img/sections/itog.webp" alt=""><span>Итоговый тест</span></a>
+  <a href="stat.html" class="с-фото"><img src="img/sections/stat.webp" alt=""><span>Статистика</span></a>
 </nav>
 <!--/ВХОД-->
 
@@ -1790,7 +1790,7 @@ render();
     var ф = document.getElementById('ктоФото');
     ф.innerHTML = '<img alt="" src="' + ФОТО[profile] + '">';
     ф.querySelector('img').onerror = function(){ ф.textContent = profile === 'polina' ? 'П' : 'Г'; };
-    document.getElementById('менюДаша').innerHTML = '<span>' + (profile === 'polina' ? 'Занятия Поли с Дашей' : 'Уроки с Дашей') + '</span>';
+    document.querySelector('#менюДаша span').textContent = profile === 'polina' ? 'Занятия Поли с Дашей' : 'Уроки с Дашей';
     сводка();
   }
   function сводка(){
