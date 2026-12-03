@@ -35,3 +35,16 @@ html:root:root:root {
 .кто-текст .gd-identity img { width:32px; height:32px; }
 nav.разделы a.с-фото span { background:linear-gradient(0deg,#082d26f2,#082d26bf); color:white; }
 .разделы a.с-фото:hover, .разделы a.с-фото:focus-visible { outline:3px solid var(--gd-ruby); outline-offset:2px; }
+
+/* Разделы: иллюстрация и подпись занимают отдельные строки. */
+nav.разделы a.с-фото {
+  display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 0;
+  justify-content: stretch; align-items: stretch;
+  background: #fdf9f4 !important;
+}
+nav.разделы a.с-фото::before {
+  content: ""; display: block; position: static; inset: auto; opacity: 1;
+  margin: 8px; height: clamp(105px, 16vw, 150px);
+  background: var(--section-art) center / contain no-repeat;
+}
+nav.разделы a.с-фото span { align-self: stretch; }

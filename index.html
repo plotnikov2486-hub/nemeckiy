@@ -40,18 +40,18 @@
 </div>
 <div class="сводка" id="сводка"></div>
 <nav class="разделы" id="разделы" aria-label="Разделы сайта">
-  <a href="#claude" class="главный с-фото" style="background-image:url(img/plitki/claude.webp) !important"><span>Уроки с Claude</span></a>
-  <a href="#dasha" class="главный с-фото" id="менюДаша" style="background-image:url(img/plitki/dasha.webp) !important"><span>Уроки с Дашей</span></a>
-  <a href="zubr.html" class="с-фото" style="background-image:url(img/plitki/zubr.webp) !important"><span>ЗУБР</span></a>
-  <a href="pravila.html" class="с-фото" style="background-image:url(img/plitki/pravila.webp) !important"><span>Правила</span></a>
-  <a href="tablichki.html" class="с-фото" style="background-image:url(img/plitki/glagoly.webp) !important"><span>Таблицы</span></a>
-  <a href="slushat.html" class="с-фото" style="background-image:url(img/plitki/slushat.webp) !important"><span>Слушаем</span></a>
-  <a href="chitaem.html" class="с-фото" style="background-image:url(img/plitki/chitaem.webp) !important"><span>Читаем</span></a>
-  <a href="igry.html" class="с-фото" style="background-image:url(img/plitki/igry.webp) !important"><span>Игры</span></a>
-  <a href="ekzameny.html" class="с-фото" style="background-image:url(img/plitki/ekzameny.webp) !important"><span>Экзамены</span></a>
-  <a href="testy.html" class="с-фото" style="background-image:url(img/plitki/testy.webp) !important"><span>Тесты врачей</span></a>
-  <a href="itog.html" class="с-фото" style="background-image:url(img/plitki/itog.webp) !important"><span>Итоговый тест</span></a>
-  <a href="stat.html" class="с-фото" style="background-image:url(img/plitki/stat.webp) !important"><span>Статистика</span></a>
+  <a href="#claude" class="главный с-фото" style="--section-art:url(img/sections/claude.webp)"><span>Уроки от ИИ</span></a>
+  <a href="#dasha" class="главный с-фото" id="менюДаша" style="--section-art:url(img/sections/dasha.webp)"><span>Уроки с Дашей</span></a>
+  <a href="zubr.html" class="с-фото" style="--section-art:url(img/sections/zubr.webp)"><span>ЗУБР</span></a>
+  <a href="pravila.html" class="с-фото" style="--section-art:url(img/sections/pravila.webp)"><span>Правила</span></a>
+  <a href="tablichki.html" class="с-фото" style="--section-art:url(img/sections/glagoly.webp)"><span>Таблицы</span></a>
+  <a href="slushat.html" class="с-фото" style="--section-art:url(img/sections/slushat.webp)"><span>Слушаем</span></a>
+  <a href="chitaem.html" class="с-фото" style="--section-art:url(img/sections/chitaem.webp)"><span>Читаем</span></a>
+  <a href="igry.html" class="с-фото" style="--section-art:url(img/sections/igry.webp)"><span>Игры</span></a>
+  <a href="ekzameny.html" class="с-фото" style="--section-art:url(img/sections/ekzameny.webp)"><span>Экзамены</span></a>
+  <a href="testy.html" class="с-фото" style="--section-art:url(img/sections/testy.webp)"><span>Тесты врачей</span></a>
+  <a href="itog.html" class="с-фото" style="--section-art:url(img/sections/itog.webp)"><span>Итоговый тест</span></a>
+  <a href="stat.html" class="с-фото" style="--section-art:url(img/sections/stat.webp)"><span>Статистика</span></a>
 </nav>
 <!--/ВХОД-->
 
@@ -752,7 +752,7 @@ if (!Слушалка){
   <div class="folders" id="folders"></div>
 
   <section id="secClaude">
-    <h2 class="sec-head">Уроки с Claude <span class="sec-note">каждый день, между занятиями</span></h2>
+    <h2 class="sec-head">Уроки от ИИ <span class="sec-note">каждый день, между занятиями</span></h2>
     <div class="lvl-tabs" id="lvlTabs"></div>
     <div class="grid" id="grid"></div>
   </section>
@@ -1119,7 +1119,7 @@ function поискПоСайту(что){
   var уроки = [], темы = [];
   if (игла.length < 2) return {уроки:уроки, темы:темы};
 
-  [[LESSONS,'Уроки с Claude'], [DASHA,'Занятия с Дашей'], [POLYA,'Занятия Полины']]
+  [[LESSONS,'Уроки от ИИ'], [DASHA,'Занятия с Дашей'], [POLYA,'Занятия Полины']]
     .forEach(function(пара){
       (пара[0] || []).forEach(function(у){
         var стог = поискНорм((у.title||'') + ' ' + (у.topic||'') + ' ' + (у.num||''));
@@ -1199,7 +1199,7 @@ function показатьПоискСайта(что){
 
 
 // ===== ПРОГРАММА CEFR: темы по уровням, привязанные к урокам =====
-// lessons: какие уроки закрывают тему. l0..l11 = уроки с Claude, d1 = занятие с Дашей.
+// lessons: какие уроки закрывают тему. l0..l11 = уроки от ИИ, d1 = занятие с Дашей.
 // Веса уровней = доля в общем пути к B2 (по учебным часам Goethe-Institut).
 const LEVELS = [
   {code:'A1', name:'Начальный', weight:0.15, color:'#2e9e5b', topics:[
@@ -1506,7 +1506,7 @@ function renderFolders(){
   document.getElementById('folders').innerHTML = `
     <button class="folder${currentSection==='claude'?' active':''}" data-section="claude">
       <span class="f-ico">🤖</span>
-      <span class="f-txt"><span class="f-name">Уроки с Claude</span>
+      <span class="f-txt"><span class="f-name">Уроки от ИИ</span>
       <span class="f-sub">${claudeDone} из ${LESSONS.length} пройдено · по уровням A1–B2 и C1 медицинский</span></span>
     </button>
     <button class="folder dasha${currentSection==='dasha'?' active':''}" data-section="dasha">
@@ -1799,12 +1799,12 @@ render();
     var dashaDone = список.filter(function(l){ return localStorage.getItem(progressKey(profile, l.id)) === '1'; }).length;
     var проц = (document.getElementById('ppTotal') || {}).textContent || '';
     document.getElementById('сводка').innerHTML =
-      '<a href="#claude"><b>' + claudeDone + '/' + LESSONS.length + '</b>уроков с Claude</a>' +
+      '<a href="#claude"><b>' + claudeDone + '/' + LESSONS.length + '</b>уроков от ИИ</a>' +
       '<a href="#dasha"><b>' + dashaDone + '/' + список.length + '</b>занятий с Дашей</a>' +
       '<a href="stat.html"><b>' + выученоСлов() + '</b>слов выучено</a>' +
       '<a href="stat.html#put"><b>' + (проц || '—') + '</b>путь к B2</a>';
   }
-  var ЗАГОЛОВКИ = { claude: 'Уроки с Claude', dasha: 'Уроки с Дашей', put: 'Путь к B2' };
+  var ЗАГОЛОВКИ = { claude: 'Уроки от ИИ', dasha: 'Уроки с Дашей', put: 'Путь к B2' };
   function показать(вид){
     if (['home', 'claude', 'dasha', 'put'].indexOf(вид) < 0) вид = 'home';
     document.documentElement.setAttribute('data-вид', вид);
