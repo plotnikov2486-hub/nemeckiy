@@ -1,0 +1,37 @@
+/* GlobalDoc · рубиновая кобра и изумрудный глобус */
+:root {
+  --gd-paper: #faf8f3; --gd-panel: #fffdfa; --gd-tint: #e9f2ea;
+  --gd-ink: #14332b; --gd-line: #cadbd0; --gd-muted: #52665c;
+  --gd-emerald: #00684f; --gd-ruby: #a61043; --gd-on-accent: white;
+}
+:root[data-theme="dark"], html.тёмная {
+  --gd-paper: #101e1a; --gd-panel: #192b25; --gd-tint: #243a32;
+  --gd-ink: #eff7ee; --gd-line: #3c5649; --gd-muted: #b7c9bd;
+  --gd-emerald: #80dfb4; --gd-ruby: #ff90af; --gd-on-accent: #1c1720;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --gd-paper: #101e1a; --gd-panel: #192b25; --gd-tint: #243a32;
+    --gd-ink: #eff7ee; --gd-line: #3c5649; --gd-muted: #b7c9bd;
+    --gd-emerald: #80dfb4; --gd-ruby: #ff90af; --gd-on-accent: #1c1720;
+  }
+}
+html:root:root:root {
+  --color-paper:var(--gd-paper); --color-paper-2:var(--gd-tint); --color-card:var(--gd-panel);
+  --color-ink:var(--gd-ink); --color-muted:var(--gd-muted); --color-rule:var(--gd-line);
+  --color-accent-2:var(--gd-emerald); --color-accent-3:var(--gd-ruby); --color-own-ink:var(--gd-on-accent);
+  --color-focus:var(--gd-emerald); --glow-1:color-mix(in srgb,var(--gd-emerald) 11%,transparent);
+  --glow-2:color-mix(in srgb,var(--gd-ruby) 7%,transparent);
+  --accent:var(--gd-emerald); --accent-ink:var(--gd-on-accent); --play:var(--gd-ruby); --play-ink:var(--gd-on-accent);
+  --bg:var(--gd-paper); --surface:var(--gd-panel); --surface-2:var(--gd-tint);
+  --ink:var(--gd-ink); --ink-muted:var(--gd-muted); --line:var(--gd-line);
+  --фон:var(--gd-paper); --фон2:var(--gd-tint); --бел:var(--gd-panel); --текст:var(--gd-ink);
+  --текст2:var(--gd-muted); --линия:var(--gd-line); --синий:var(--gd-emerald);
+}
+.gd-identity { display:inline-flex; align-items:center; gap:.55rem; font-weight:750; letter-spacing:-.035em; color:var(--gd-ink); }
+.gd-identity img { width:42px; height:42px; border-radius:12px; }
+.вход .вход-заголовок { display:grid; justify-items:center; gap:3px; border-radius:18px; background:var(--gd-panel); }
+.кто-текст .gd-identity { display:inline-flex; font-size:1.05rem; }
+.кто-текст .gd-identity img { width:32px; height:32px; }
+nav.разделы a.с-фото span { background:linear-gradient(0deg,#082d26f2,#082d26bf); color:white; }
+.разделы a.с-фото:hover, .разделы a.с-фото:focus-visible { outline:3px solid var(--gd-ruby); outline-offset:2px; }

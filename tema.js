@@ -37,7 +37,7 @@ function применить(тема){
     мета.name = 'theme-color';
     document.head && document.head.appendChild(мета);
   }
-  мета.content = тёмная ? 'oklch(19% 0.016 255)' : 'oklch(97% 0.012 95)';
+  мета.content = тёмная ? '#101e1a' : '#faf8f3';
 }
 function k_set(к, тема){ к.setAttribute('data-theme', тема); }
 
