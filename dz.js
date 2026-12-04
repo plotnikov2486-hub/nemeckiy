@@ -1,3 +1,6 @@
+if (/\/(lessons|dasha)\/[^/]+\.html$/.test(location.pathname)) {
+  document.body.dataset.gdSection = location.pathname.includes('/dasha/') ? 'dasha' : 'claude';
+}
 /* «📚 Домашка к этому уроку» — полноэкранная домашка для уроков с Claude (21.10.2026, врач).
    Задания строятся сами из словаря урока (words/<урок>.json — тот же, что кормит ЗУБР и игры):
      • «Выбери правильный вариант» — в предложении урока пропуск(и): артикль, sein/haben,
