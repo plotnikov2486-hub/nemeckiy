@@ -92,12 +92,6 @@ body{
   font:inherit; min-height:42px; max-width:100%; padding:6px 8px;
   background:var(--бел); color:var(--текст); border:1px solid var(--линия); border-radius:8px;
 }
-.отзыв-озвучки{ text-align:center; }
-.отзыв-озвучки [role="status"]:not(:empty){ display:block; }
-.отзыв-озвучки button{
-  font:inherit; color:var(--синий); background:transparent; border:0;
-  padding:6px; cursor:pointer; text-decoration:underline;
-}
 .подвал{ max-width:720px; width:100%; margin:0 auto;
   padding:4px 16px calc(env(safe-area-inset-bottom) + 24px); }
 .подвал[hidden]{ display:none; }
@@ -604,19 +598,15 @@ body{ font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica N
     <div class="право" id="право"></div>
   </header>
   <template id="шаблонГолоса"><div class="голос-зубра">
-    <label for="голосЗубра">Выберите голос</label>
-    <select id="голосЗубра" required>
-      <option value="" disabled>Выбрать голос</option>
-      <option value="grigoriy">Григорий Плотников</option>
-      <option value="female">Женский голос</option>
-      <option value="thorsten">Thorsten · носитель немецкого</option>
+    <label for="голосЗубра">Озвучка</label>
+    <select id="голосЗубра">
+      <option value="">Женский голос</option>
+      <option value="grigoriy" data-новый-голос>Григорий Плотников</option>
+      <option value="female" data-новый-голос>Новый женский голос</option>
+      <option value="thorsten" data-новый-голос>Thorsten · носитель немецкого</option>
       <option value="mute">Без озвучки</option>
     </select>
   </div></template>
-  <div class="отзыв-озвучки">
-    <span id="статусГолосаЗубра" role="status"></span>
-    <button type="button" id="прежняяОзвучка" hidden>Послушать прежнюю запись</button>
-  </div>
   <main class="экран" id="экран">
     <div class="пусто">Открываю ЗУБР…</div>
   </main>
@@ -1383,7 +1373,7 @@ function блокМеста(){
 
 /* ================= каркас ================= */
 function показать(имя, данные, безИстории){
-  убратьСообщениеОзвучки();
+  отменитьОжиданиеОзвучки();
   if (!безИстории && текущийЭкран) история.push({ имя: текущийЭкран, данные: текущиеДанные });
   текущийЭкран = имя; текущиеДанные = данные;
   window.scrollTo(0,0);
@@ -1395,7 +1385,7 @@ function показать(имя, данные, безИстории){
 var текущийЭкран = null, текущиеДанные = null;
 
 function назад(){
-  убратьСообщениеОзвучки();
+  отменитьОжиданиеОзвучки();
   var п = история.pop();
   if (!п){
     if (new URLSearchParams(location.search).get('откуда') === 'глаголы'){
@@ -1973,14 +1963,11 @@ function формаДобавления(куда, послеДобавления
     b.onclick = function(){
       if (b.disabled) return;
       var к = b.dataset.к;
-      if (к !== 'заучивание' && к !== 'тест' && !выборГолоса.reportValidity()) return;
       if (к === 'тест') показать('настройкиТеста', набор);
       else показать(к, набор);
     };
   });
-  if ($('кПродолжить')) $('кПродолжить').onclick = function(){
-    if (выборГолоса.reportValidity()) продолжитьМесто(набор);
-  };
+  if ($('кПродолжить')) $('кПродолжить').onclick = function(){ продолжитьМесто(набор); };
   var вернуть = $('вернутьСлова');
   if (вернуть) вернуть.onclick = function(e){
     e.preventDefault();
@@ -2030,24 +2017,27 @@ function нарисоватьТермины(набор){
 /* ================= звук ================= */
 var проигрыватель = null, немГолос;
 var полеГолоса = $('шаблонГолоса').content.firstElementChild.cloneNode(true);
-var выборГолоса = полеГолоса.querySelector('select'), статусГолоса = $('статусГолосаЗубра');
-var прежняяОзвучка = $('прежняяОзвучка');
+var выборГолоса = полеГолоса.querySelector('select');
 var номерОзвучки = 0, ключиУроков;
 var КЛЮЧ_ГОЛОСА = 'nemeckiy_zubr_voice_' + ПРОФИЛЬ;
-выборГолоса.value = localStorage.getItem(КЛЮЧ_ГОЛОСА) || '';
+// До завершения записи и публикации новых голосов используем прежнюю озвучку.
+var НОВЫЕ_ГОЛОСА_ГОТОВЫ = false;
+if (!НОВЫЕ_ГОЛОСА_ГОТОВЫ) {
+  выборГолоса.querySelectorAll('[data-новый-голос]').forEach(function(вариант){ вариант.remove(); });
+}
+var сохранённыйГолос = localStorage.getItem(КЛЮЧ_ГОЛОСА);
+выборГолоса.value = Array.from(выборГолоса.options).some(function(вариант){
+  return вариант.value === сохранённыйГолос;
+}) ? сохранённыйГолос : '';
 выборГолоса.onchange = function(){
   localStorage.setItem(КЛЮЧ_ГОЛОСА, выборГолоса.value);
-  номерОзвучки++;
+  отменитьОжиданиеОзвучки();
   if (проигрыватель) проигрыватель.pause();
   if (window.speechSynthesis) speechSynthesis.cancel();
-  статусГолоса.textContent = '';
-  прежняяОзвучка.hidden = true;
 };
 
-function убратьСообщениеОзвучки(){
+function отменитьОжиданиеОзвучки(){
   номерОзвучки++;
-  статусГолоса.textContent = '';
-  прежняяОзвучка.hidden = true;
 }
 
 function ключДорожки(c){
@@ -2065,21 +2055,12 @@ function сказать(c){
   if (!c || выборГолоса.value === 'mute' || localStorage.getItem('nemeckiy_zvuk_выкл') === '1') return;
   var номер = ++номерОзвучки;
   var голос = выборГолоса.value;
-  статусГолоса.textContent = '';
-  прежняяОзвучка.hidden = true;
   // пока звучит фраза Гриши («молодец» / «эх») — слово подождёт, чтобы не говорить хором
   var ждать = _голосДо - Date.now();
   if (ждать > 0){ setTimeout(function(){ if (номер === номерОзвучки) сказать(c); }, ждать); return; }
   if (голос){
-    var нетЗаписи = function(ошибка){
-      if (номер !== номерОзвучки) return;
-      if (ошибка && ошибка.name === 'NotAllowedError'){
-        статусГолоса.textContent = 'Нажмите 🔊 ещё раз.';
-        return;
-      }
-      статусГолоса.textContent = 'Запись выбранного голоса пока недоступна.';
-      прежняяОзвучка.hidden = false;
-      прежняяОзвучка.onclick = function(){ старыйКлип(c, номер); };
+    var нетЗаписи = function(){
+      if (номер === номерОзвучки) старыйКлип(c, номер);
     };
     ключДорожки(c).then(function(ключ){
       if (номер !== номерОзвучки) return;
@@ -2571,7 +2552,6 @@ function сохранитьНастройки(н){
   проверить();
 
   $('кНачать').onclick = function(){
-    if (!выборГолоса.reportValidity()) return;
     сохранитьНастройки(н);
     показать('тест', { набор: набор, настройки: н,
                        колода: н.толькоЗвёзды ? сЗвездой : набор.карточки });
@@ -3181,7 +3161,6 @@ function очередь(набор){
       });
       $('кНачатьЭт').before(полеГолоса);
       $('кНачатьЭт').onclick = function(){
-        if (!выборГолоса.reportValidity()) return;
         if (!отмечены.length) return;
         этапы = отмечены.slice();
         try{ localStorage.setItem(КЛЮЧЭТАП, этапы.join(',')); }catch(e){}
