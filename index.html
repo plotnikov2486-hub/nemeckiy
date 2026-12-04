@@ -41,7 +41,7 @@
 <div class="сводка" id="сводка"></div>
 <nav class="разделы" id="разделы" aria-label="Разделы сайта">
   <a href="#claude" class="главный с-фото"><img src="img/sections/claude.webp?v=atlas" alt=""><span>Уроки от ИИ</span></a>
-  <a href="#dasha" class="главный с-фото" id="менюДаша"><img src="img/sections/dasha.webp?v=atlas" alt=""><span>Уроки с Дашей</span></a>
+  <a href="#dasha" class="главный с-фото" id="менюДаша"><img src="img/sections/dasha.webp?v=atlas" alt=""><span>Уроки с репетитором</span></a>
   <a href="zubr.html" class="с-фото"><img src="img/sections/zubr.webp?v=atlas" alt=""><span>ЗУБР</span></a>
   <a href="pravila.html" class="с-фото"><img src="img/sections/pravila.webp?v=atlas" alt=""><span>Правила</span></a>
   <a href="tablichki.html" class="с-фото"><img src="img/sections/glagoly.webp?v=atlas" alt=""><span>Таблицы</span></a>
@@ -758,7 +758,7 @@ if (!Слушалка){
   </section>
 
   <section id="secDasha" hidden>
-    <h2 class="sec-head sec-dasha"><span id="dashaTitle">Занятия с Дашей</span> <span class="sec-note" id="dashaNote"></span></h2>
+    <h2 class="sec-head sec-dasha"><span id="dashaTitle">Уроки с репетитором</span> <span class="sec-note" id="dashaNote"></span></h2>
     <p><a href="dasha/prezentatsii.html">Презентации Даши</a></p>
     <div class="next-lesson" id="nextLesson"></div>
     <div class="grid" id="gridDasha"></div>
@@ -1119,7 +1119,7 @@ function поискПоСайту(что){
   var уроки = [], темы = [];
   if (игла.length < 2) return {уроки:уроки, темы:темы};
 
-  [[LESSONS,'Уроки от ИИ'], [DASHA,'Занятия с Дашей'], [POLYA,'Занятия Полины']]
+  [[LESSONS,'Уроки от ИИ'], [DASHA,'Уроки с репетитором · Гриша'], [POLYA,'Уроки с репетитором · Полина']]
     .forEach(function(пара){
       (пара[0] || []).forEach(function(у){
         var стог = поискНорм((у.title||'') + ' ' + (у.topic||'') + ' ' + (у.num||''));
@@ -1502,7 +1502,7 @@ function renderFolders(){
   const list = dashaListFor(profile);
   const claudeDone = LESSONS.filter(l=>localStorage.getItem(progressKey(profile,l.id))==='1').length;
   const dashaDone  = list.filter(l=>localStorage.getItem(progressKey(profile,l.id))==='1').length;
-  const who = profile === 'polina' ? 'Занятия Полины с Дашей' : 'Занятия с Дашей';
+  const who = 'Уроки с репетитором';
   document.getElementById('folders').innerHTML = `
     <button class="folder${currentSection==='claude'?' active':''}" data-section="claude">
       <span class="f-ico">🤖</span>
@@ -1663,7 +1663,7 @@ function render(){
   const dashaList = dashaListFor(profile);
   const dashaNext = dashaNextFor(profile);
   document.getElementById('dashaTitle').textContent =
-    profile === 'polina' ? 'Занятия Полины с Дашей' : 'Занятия с Дашей';
+    'Уроки с репетитором';
   document.getElementById('dashaNote').textContent =
     profile === 'polina' ? '— её собственная линия, она идёт впереди по программе' : '— репетитор, раз в неделю по воскресеньям';
   document.getElementById('nextLesson').innerHTML = dashaNext
@@ -1672,7 +1672,7 @@ function render(){
 
   gridDasha.innerHTML = '';
   if(!dashaList.length){
-    gridDasha.innerHTML = `<div class="lvl-empty">Занятий с Дашей в этом профиле пока нет.</div>`;
+    gridDasha.innerHTML = `<div class="lvl-empty">В этом профиле пока нет уроков с репетитором.</div>`;
   }
   dashaList.forEach(l=>{
     const done = localStorage.getItem(progressKey(profile, l.id)) === '1';
@@ -1790,7 +1790,6 @@ render();
     var ф = document.getElementById('ктоФото');
     ф.innerHTML = '<img alt="" src="' + ФОТО[profile] + '">';
     ф.querySelector('img').onerror = function(){ ф.textContent = profile === 'polina' ? 'П' : 'Г'; };
-    document.querySelector('#менюДаша span').textContent = profile === 'polina' ? 'Занятия Поли с Дашей' : 'Уроки с Дашей';
     сводка();
   }
   function сводка(){
@@ -1800,16 +1799,16 @@ render();
     var проц = (document.getElementById('ppTotal') || {}).textContent || '';
     document.getElementById('сводка').innerHTML =
       '<a href="#claude"><b>' + claudeDone + '/' + LESSONS.length + '</b>уроков от ИИ</a>' +
-      '<a href="#dasha"><b>' + dashaDone + '/' + список.length + '</b>занятий с Дашей</a>' +
+      '<a href="#dasha"><b>' + dashaDone + '/' + список.length + '</b>уроков с репетитором</a>' +
       '<a href="stat.html"><b>' + выученоСлов() + '</b>слов выучено</a>' +
       '<a href="stat.html#put"><b>' + (проц || '—') + '</b>путь к B2</a>';
   }
-  var ЗАГОЛОВКИ = { claude: 'Уроки от ИИ', dasha: 'Уроки с Дашей', put: 'Путь к B2' };
+  var ЗАГОЛОВКИ = { claude: 'Уроки от ИИ', dasha: 'Уроки с репетитором', put: 'Путь к B2' };
   function показать(вид){
     if (['home', 'claude', 'dasha', 'put'].indexOf(вид) < 0) вид = 'home';
     document.documentElement.setAttribute('data-вид', вид);
     if (вид === 'claude' || вид === 'dasha'){ currentSection = вид; localStorage.setItem('nemeckiy_section', вид); render(); }
-    document.getElementById('верхИмя').textContent = вид === 'dasha' && profile === 'polina' ? 'Занятия Поли с Дашей' : (ЗАГОЛОВКИ[вид] || '');
+    document.getElementById('верхИмя').textContent = ЗАГОЛОВКИ[вид] || '';
     window.scrollTo(0, 0);
     сводка();
   }

@@ -1,19 +1,19 @@
-/* GlobalDoc · Медицинский атлас */
+/* GlobalDoc · палитра интерфейса */
 :root {
-  --gd-paper: #faf8f3; --gd-panel: #fffdfa; --gd-tint: #f0e9df;
-  --gd-ink: #302b28; --gd-line: #d8cfc2; --gd-muted: #65594e;
-  --gd-emerald: #75251d; --gd-ruby: #aa231c; --gd-on-accent: white;
+  --gd-paper: #faf8f3; --gd-panel: #fffdfa; --gd-tint: #e9f2ea;
+  --gd-ink: #14332b; --gd-line: #cadbd0; --gd-muted: #52665c;
+  --gd-emerald: #00684f; --gd-ruby: #a61043; --gd-on-accent: white;
 }
 :root[data-theme="dark"], html.тёмная {
-  --gd-paper: #201d1c; --gd-panel: #2d2825; --gd-tint: #38302c;
-  --gd-ink: #fff6ec; --gd-line: #584d45; --gd-muted: #ccc0b4;
-  --gd-emerald: #ffc0aa; --gd-ruby: #ffa49b; --gd-on-accent: #1c1720;
+  --gd-paper: #101e1a; --gd-panel: #192b25; --gd-tint: #243a32;
+  --gd-ink: #eff7ee; --gd-line: #3c5649; --gd-muted: #b7c9bd;
+  --gd-emerald: #80dfb4; --gd-ruby: #ff90af; --gd-on-accent: #1c1720;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --gd-paper: #201d1c; --gd-panel: #2d2825; --gd-tint: #38302c;
-    --gd-ink: #fff6ec; --gd-line: #584d45; --gd-muted: #ccc0b4;
-    --gd-emerald: #ffc0aa; --gd-ruby: #ffa49b; --gd-on-accent: #1c1720;
+    --gd-paper: #101e1a; --gd-panel: #192b25; --gd-tint: #243a32;
+    --gd-ink: #eff7ee; --gd-line: #3c5649; --gd-muted: #b7c9bd;
+    --gd-emerald: #80dfb4; --gd-ruby: #ff90af; --gd-on-accent: #1c1720;
   }
 }
 html:root:root:root {
@@ -33,14 +33,14 @@ html:root:root:root {
 .вход .вход-заголовок { display:grid; justify-items:center; gap:3px; border-radius:18px; background:var(--gd-panel); }
 .кто-текст .gd-identity { display:inline-flex; font-size:1.05rem; }
 .кто-текст .gd-identity img { width:32px; height:32px; }
-nav.разделы a.с-фото span { background:linear-gradient(0deg,#302b28,#423a35); color:white; }
+nav.разделы a.с-фото span { background:linear-gradient(0deg,#082d26f2,#082d26bf); color:white; }
 .разделы a.с-фото:hover, .разделы a.с-фото:focus-visible { outline:3px solid var(--gd-ruby); outline-offset:2px; }
 
 /* Разделы: иллюстрация и подпись занимают отдельные строки. */
 nav.разделы a.с-фото {
   display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 0;
   justify-content: stretch; align-items: stretch;
-  background: #fff8e9 !important;
+  background: #fdf9f4 !important;
 }
 nav.разделы a.с-фото > img {
   display: block; width: calc(100% - 16px); min-width: 0;
