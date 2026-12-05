@@ -33,12 +33,14 @@
   <a href="#home">← Главная</a><b id="верхИмя"></b>
 </div></nav>
 
+<section class="профиль-панель" aria-label="Профиль и прогресс">
 <div class="кто-шапка">
   <div class="кто-фото" id="ктоФото"></div>
-  <div class="кто-текст"><span class="gd-identity"><img src="icons/icon-192.png?v=3" width="42" height="42" alt="">GlobalDoc</span><b id="ктоИмя">Привет!</b><span>Немецкий для врачей</span></div>
+  <div class="кто-текст"><b id="ктоИмя">Привет!</b><span>Немецкий для врачей</span></div>
   <button class="кто-смена" id="ктоСмена">Сменить</button>
 </div>
 <div class="сводка" id="сводка"></div>
+</section>
 <nav class="разделы" id="разделы" aria-label="Разделы сайта">
   <a href="#claude" class="с-фото"><img src="img/sections/claude.webp?v=glass24" alt=""><span>Уроки от ИИ</span></a>
   <a href="#dasha" class="с-фото" id="менюДаша"><img src="img/sections/dasha.webp?v=glass24" alt=""><span>Уроки с репетитором</span></a>
@@ -730,8 +732,8 @@ if (!Слушалка){
   </div>
 
   <div class="site-search">
-    <input id="siteSearch" type="search" autocomplete="off"
-           placeholder="Найти урок или тему — например, Akkusativ или числа">
+    <label for="siteSearch">Найти урок или тему</label>
+    <input id="siteSearch" type="search" autocomplete="off" placeholder="Например, Akkusativ">
     <div id="siteFound"></div>
   </div>
 
@@ -1758,7 +1760,7 @@ render();
 
     // цвет строки состояния подстраиваем под тему устройства
     var тёмная = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    тег('meta', { name:'theme-color', content: тёмная ? '#14181a' : '#1f5f5b' });
+    тег('meta', { name:'theme-color', content: тёмная && document.documentElement.dataset.theme === 'dark' ? '#24242b' : '#ededf0' });
   }
 
   if ('serviceWorker' in navigator && location.protocol !== 'file:'){

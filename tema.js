@@ -1,7 +1,7 @@
 /* Переключатель светлой и тёмной темы — один на весь сайт.
 
    Просьба Григория: «чтобы человек мог переключить внутри сайта, кому как
-   нравится». Три состояния по кругу: как в системе → светлая → тёмная.
+   нравится». Светло-серая тема включена по умолчанию, тёмно-серая доступна по кнопке.
 
    Выбор общий для всех страниц (ключ nemeckiy_тема), поэтому переключил
    в уроке — сменилось и в ЗУБРе, и в справочнике.
@@ -12,32 +12,30 @@
 "use strict";
 
 var КЛЮЧ = 'nemeckiy_тема';
-var ПОРЯДОК = ['авто', 'light', 'dark'];
-var ПОДПИСЬ = { 'авто': 'как в системе', 'light': 'светлая', 'dark': 'тёмная' };
+var ПОРЯДОК = ['light', 'dark'];
+var ПОДПИСЬ = { 'light': 'светло-серая', 'dark': 'тёмно-серая' };
 // 04.11 Hallmark: значки нарисованы (SVG), а не эмодзи
-var ЗНАК    = { 'авто': '<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M12 4a8 8 0 0 1 0 16z\" fill=\"currentColor\"/></svg>', 'light': '<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2\"/></svg>', 'dark': '<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z\"/></svg>' };
+var ЗНАК = { 'light': '<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2\"/></svg>', 'dark': '<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z\"/></svg>' };
 
 function выбранная(){
   try{
     var з = localStorage.getItem(КЛЮЧ);
-    return ПОРЯДОК.indexOf(з) >= 0 ? з : 'авто';
-  }catch(e){ return 'авто'; }
+    return ПОРЯДОК.indexOf(з) >= 0 ? з : 'light';
+  }catch(e){ return 'light'; }
 }
 
 function применить(тема){
   var к = document.documentElement;
-  if (тема === 'авто') к.removeAttribute('data-theme');
-  else k_set(к, тема);
+  k_set(к, тема === 'dark' ? 'dark' : 'light');
   // цвет строки состояния на телефоне — чтобы шапка не выбивалась
-  var тёмная = тема === 'dark' || (тема === 'авто' && window.matchMedia &&
-               window.matchMedia('(prefers-color-scheme: dark)').matches);
+  var тёмная = тема === 'dark';
   var мета = document.querySelector('meta[name="theme-color"]');
   if (!мета){
     мета = document.createElement('meta');
     мета.name = 'theme-color';
     document.head && document.head.appendChild(мета);
   }
-  мета.content = тёмная ? '#101e1a' : '#faf8f3';
+  мета.content = тёмная ? '#24242b' : '#ededf0';
 }
 function k_set(к, тема){ к.setAttribute('data-theme', тема); }
 
@@ -102,14 +100,6 @@ function кнопку(){
 if (document.readyState === 'loading')
   document.addEventListener('DOMContentLoaded', кнопку);
 else кнопку();
-
-// если человек сменил тему в системе, а у нас стоит «авто» — подхватываем
-if (window.matchMedia){
-  var сл = window.matchMedia('(prefers-color-scheme: dark)');
-  var обработчик = function(){ if (выбранная() === 'авто') применить('авто'); };
-  if (сл.addEventListener) сл.addEventListener('change', обработчик);
-  else if (сл.addListener) сл.addListener(обработчик);
-}
 
 // вкладка в другом окне сменила тему — синхронизируемся
 window.addEventListener('storage', function(e){

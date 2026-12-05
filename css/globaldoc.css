@@ -1,27 +1,44 @@
-/* GlobalDoc · палитра интерфейса */
+/* GlobalDoc · светло-серое стекло */
 :root {
-  --gd-paper: #faf8f3; --gd-panel: #fffdfa; --gd-tint: #e9f2ea;
-  --gd-ink: #14332b; --gd-line: #cadbd0; --gd-muted: #52665c;
-  --gd-emerald: #00684f; --gd-ruby: #a61043; --gd-on-accent: white;
+  --gd-paper: #ededf0;
+  --gd-panel: #f6f5f8;
+  --gd-tint: #e6e3ec;
+  --gd-ink: #262331;
+  --gd-line: #c9c4ce;
+  --gd-muted: #514e5a;
+  --gd-emerald: #67536f;
+  --gd-ruby: #855269;
+  --gd-on-accent: white;
+  --gd-lavender: url("../dasha/glass-19/lavender.webp");
+  --gd-peach: url("../dasha/glass-19/peach.webp");
+  --gd-mint: url("../dasha/glass-19/mint.webp");
+  --gd-blush: url("../dasha/glass-19/blush.webp");
+  --gd-blue: url("../dasha/glass-19/blue.webp");
+  --gd-periwinkle: url("../dasha/glass-19/periwinkle.webp");
+  --gd-transparent-glass: .55;
 }
-:root[data-theme="dark"], html.тёмная {
-  --gd-paper: #101e1a; --gd-panel: #192b25; --gd-tint: #243a32;
-  --gd-ink: #eff7ee; --gd-line: #3c5649; --gd-muted: #b7c9bd;
-  --gd-emerald: #80dfb4; --gd-ruby: #ff90af; --gd-on-accent: #1c1720;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --gd-paper: #101e1a; --gd-panel: #192b25; --gd-tint: #243a32;
-    --gd-ink: #eff7ee; --gd-line: #3c5649; --gd-muted: #b7c9bd;
-    --gd-emerald: #80dfb4; --gd-ruby: #ff90af; --gd-on-accent: #1c1720;
-  }
+:root[data-theme="dark"] {
+  --gd-paper: #24242b;
+  --gd-panel: #303039;
+  --gd-tint: #373440;
+  --gd-ink: #f1ecf5;
+  --gd-line: #54515d;
+  --gd-muted: #cec6d4;
+  --gd-emerald: #d7bcdf;
+  --gd-ruby: #e6b7cc;
+  --gd-on-accent: #291f30;
+  --gd-transparent-glass: .12;
 }
 html:root:root:root {
   --color-paper:var(--gd-paper); --color-paper-2:var(--gd-tint); --color-card:var(--gd-panel);
   --color-ink:var(--gd-ink); --color-muted:var(--gd-muted); --color-rule:var(--gd-line);
   --color-accent-2:var(--gd-emerald); --color-accent-3:var(--gd-ruby); --color-own-ink:var(--gd-on-accent);
-  --color-focus:var(--gd-emerald); --glow-1:color-mix(in srgb,var(--gd-emerald) 11%,transparent);
-  --glow-2:color-mix(in srgb,var(--gd-ruby) 7%,transparent);
+  --color-focus:var(--gd-emerald); --glow-1:transparent; --glow-2:transparent;
+  --color-own:var(--gd-emerald); --color-mint-deep:var(--gd-emerald);
+  --стекло:var(--gd-panel); --accent-ink:var(--gd-on-accent);
+  --ст-фон:var(--gd-paper); --ст-стекло:var(--gd-panel); --ст-текст:var(--gd-ink);
+  --ст-тихий:var(--gd-muted); --ст-линия:var(--gd-line);
+  --ст-свой:var(--gd-emerald); --ст-свой-текст:var(--gd-on-accent);
   --accent:var(--gd-emerald); --accent-ink:var(--gd-on-accent); --play:var(--gd-ruby); --play-ink:var(--gd-on-accent);
   --bg:var(--gd-paper); --surface:var(--gd-panel); --surface-2:var(--gd-tint);
   --ink:var(--gd-ink); --ink-muted:var(--gd-muted); --line:var(--gd-line);
@@ -73,3 +90,71 @@ nav.разделы a.с-фото:focus-visible { outline: 3px solid var(--gd-eme
 [data-gd-section="testy"] { --gd-section-art: url("../img/sections/testy.webp?v=glass24"); }
 [data-gd-section="itog"] { --gd-section-art: url("../img/sections/itog.webp?v=glass24"); }
 [data-gd-section="stat"] { --gd-section-art: url("../img/sections/stat.webp?v=glass24"); }
+
+html body { background: var(--gd-paper) !important; color: var(--gd-ink); }
+html[data-встроено] body { background: transparent !important; }
+html body :where(.lp, .wrap) { background: transparent; }
+html body .backbar, html body > .верх {
+  background: var(--gd-paper) !important;
+  color: var(--gd-ink) !important;
+}
+html body .backbar :is(a, .bb-title) { color: var(--gd-ink) !important; }
+
+html body :is(.профиль-панель, .пер, .site-search, .progress-panel, .grid > .card,
+              .экз-плитка, .ur-plitka, .block.раскрыв, #secClaude .lvl-tab,
+              [data-gd-section] :is(.текстик, .кат, .пр-плитка, .набор, .список > .ряд, .blok),
+              [data-gd-section="glagoly"] .карта,
+              html:not(:has(link[href="dasha19.css"])) body .lp > .block) {
+  position: relative;
+  isolation: isolate;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+}
+
+html body :is(.профиль-панель, .пер, .site-search, .progress-panel, .grid > .card,
+              .экз-плитка, .ur-plitka, .block.раскрыв, #secClaude .lvl-tab,
+              [data-gd-section] :is(.текстик, .кат, .пр-плитка, .набор, .список > .ряд, .blok),
+              [data-gd-section="glagoly"] .карта,
+              html:not(:has(link[href="dasha19.css"])) body .lp > .block)::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  pointer-events: none;
+  z-index: -1;
+  opacity: var(--gd-transparent-glass);
+  border-image: var(--gd-pane, var(--gd-lavender)) 84 fill / 38px stretch;
+}
+.пер, .grid > .card:nth-child(3n+2), .экз-плитка:nth-child(3n+2) { --gd-pane: var(--gd-peach); }
+.site-search, .grid > .card:nth-child(3n+3), .экз-плитка:nth-child(3n+3) { --gd-pane: var(--gd-mint); }
+html body #secClaude .lvl-tab { min-height: 46px; }
+html body #secClaude .lvl-tab::before { border-image-width: 22px; }
+html body #secClaude .lvl-tab.active {
+  color: var(--gd-ink) !important;
+  font-weight: 750;
+  box-shadow: inset 0 -3px var(--gd-emerald) !important;
+}
+
+.профиль-панель {
+  max-width: 900px;
+  width: calc(100% - 12px);
+  margin: 10px auto 0;
+  padding: 14px 12px 12px;
+}
+:root:not([data-вид="home"]) .профиль-панель, :root[data-встроено] .профиль-панель { display: none; }
+.профиль-панель .кто-шапка { margin: 0; padding: 3px 4px 8px; }
+.профиль-панель .сводка { margin: 4px 0 0; padding: 0; gap: 0; }
+html body .профиль-панель .сводка > a { background: none !important; border-radius: 0; box-shadow: none !important; }
+.профиль-панель .сводка > a + a { border-inline-start: 1px solid var(--gd-line) !important; }
+html body .пер { padding: clamp(14px, 4vw, 22px); }
+html body .site-search { padding: 12px clamp(14px, 4vw, 22px); }
+.site-search > label { display: block; font-weight: 650; margin: 0 0 3px; }
+html body .site-search input { padding-inline: 0; background: transparent !important; box-shadow: none !important; }
+.site-search #siteFound:empty { margin: 0; }
+html body .grid > .card { padding: clamp(14px, 3.5vw, 22px); }
+.grid > .card .card-фото { border-radius: 14px; }
+
+html body .lp > .block:nth-of-type(3n+2) { --gd-pane: var(--gd-peach); }
+html body .lp > .block:nth-of-type(3n+3) { --gd-pane: var(--gd-mint); }
+html body [data-gd-section] :is(.текстик,.кат,.набор,.пр-плитка,.blok)::before { border-image-width: 28px; }
+html body [data-gd-section] .набор .верх { background: transparent !important; box-shadow: none !important; }
