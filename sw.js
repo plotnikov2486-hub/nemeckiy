@@ -5,7 +5,7 @@
    из кэша. Звук, словари и картинки, наоборот, из кэша сразу: они
    тяжёлые и почти не меняются.  */
 
-const ВЕРСИЯ = 'nemeckiy-v227';
+const ВЕРСИЯ = 'nemeckiy-v228';
 const ОСНОВА = [
   './',
   './index.html',
@@ -15,6 +15,8 @@ const ОСНОВА = [
   './css/lesson.css',
   './css/glass.css',
   './css/globaldoc.css',
+  './css/glass.css?v=glass24',
+  './css/globaldoc.css?v=glass24',
   './zubr.html',
   './igry.html',
   './testy.html',
