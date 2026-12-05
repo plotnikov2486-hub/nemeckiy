@@ -1,0 +1,64 @@
+/* Каждый вход в практику — одна интерактивная поверхность. */
+html body :is(#взубр, #игры, #упр:has(#упрСтарт)):not(:empty) {
+  display: block;
+  width: calc(100% - 6px);
+  max-width: 794px;
+  margin: 12px auto;
+  padding: 0;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html body :is(#взубр, #игры, #упр:has(#упрСтарт))::before { content: none !important; }
+html body #упрКарта:has(#упрСтарт) {
+  margin: 0;
+  padding: 0;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+body .lesson-action {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 90px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 23px;
+  border: 0;
+  border-radius: 30px;
+  background: #ededf0;
+  color: #302a35;
+  cursor: pointer;
+  text-align: left;
+  text-decoration: none;
+  font: 650 19px/1.25 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.lesson-action::before {
+  content: "";
+  position: absolute;
+  inset: -2px -2px -4px;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .55;
+  border-image: var(--action-glass,url("../dasha/glass-19/lavender.webp")) 84 fill / 42px stretch;
+}
+#взубр, .deck-choice a:nth-child(2) { --action-glass: url("../dasha/glass-19/peach.webp"); }
+#игры { --action-glass: url("../dasha/glass-19/blush.webp"); }
+.lesson-action .action-icon { flex: 0 0 54px; text-align: center; font: 44px/1 "Apple Color Emoji", "Segoe UI Emoji", sans-serif; }
+#игПуск .action-icon { font-size: 50px; }
+.lesson-action small { display: block; margin-top: 4px; font-size: 14px; font-weight: 450; color: #57515e; }
+.lesson-action:focus-visible { outline: 2px solid #765167; outline-offset: -5px; }
+.deck-choice { display: grid; gap: 14px; max-width: 794px; margin: 14px auto; }
+html body a.bb-top { background: transparent !important; color: var(--ink-muted, var(--color-muted)) !important; box-shadow: none !important; }
+
+/* Фото остаётся рядом с фразой даже на узком экране. */
+body { --sentence-photo: clamp(68px, 22vw, 104px); }
+body .lp :is(.pcard, .hwrow) img.gd-фото-фраза {
+  width: var(--sentence-photo); height: var(--sentence-photo); flex: 0 0 var(--sentence-photo);
+  object-fit: cover; margin-right: 0;
+}
+html body #section5 .hwrow:has(img.gd-фото-фраза) { grid-template-columns: var(--sentence-photo) minmax(0,1fr); }
+html body #section5 .hwrow img.gd-фото-фраза { width: var(--sentence-photo); height: var(--sentence-photo); }
