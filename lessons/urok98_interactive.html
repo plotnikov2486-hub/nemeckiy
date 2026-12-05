@@ -383,6 +383,7 @@ window.ИГРЫ_ВИКТОРИНА = {"имя": "Что сказать, когд
   .упр-ошибки .де{ font-family:Georgia,serif; font-weight:700; }
 </style>
 
+<link rel="stylesheet" href="../css/lesson-actions.css">
 <section class="упр" id="упр">
   <div class="упр-карта" id="упрКарта"></div>
 </section>
@@ -506,18 +507,7 @@ window.ИГРЫ_ВИКТОРИНА = {"имя": "Что сказать, когд
   }
 
   function приглашение(){
-    var лучший = null;
-    try{ лучший = JSON.parse(localStorage.getItem(КЛЮЧ) || 'null'); }catch(e){}
-    var хвост = лучший
-      ? '<p class="упр-лид">Лучший результат: <b>' + лучший.процент + '%</b>' +
-        ' (' + лучший.верных + ' из ' + лучший.всего + ')</p>'
-      : '';
-    карта.innerHTML =
-      шапка('Проверь себя', 'Десять заданий по словам и фразам именно этого урока. ' +
-            'Проверка строгая: артикль и умляуты считаются. Каждый раз задания новые.') +
-      хвост +
-      '<button class="упр-старт" id="упрСтарт"><i>✅</i><span>Начать проверку' +
-      '<small>10 заданий · около 3 минут</small></span></button>';
+    карта.innerHTML = '<button type="button" id="упрСтарт" class="lesson-action"><span aria-hidden="true" class="action-icon">✅</span><span>Проверь себя<small>10 заданий · около 3 минут</small></span></button>';
     document.getElementById('упрСтарт').onclick = начать;
   }
 
@@ -746,39 +736,12 @@ window.ИГРЫ_ВИКТОРИНА = {"имя": "Что сказать, когд
 </style>
 
 <section class="взубр" id="взубр">
-  <div class="взубр-карта">
-    <div class="взубр-верх">
-      <div class="взубр-знак">🐃</div>
-      <h2>Учить слова этого урока</h2>
-    </div>
-    <p>Все слова и фразы урока уже собраны в колоду ЗУБРа — с карточками, тестом, диктантом и расписанием повторений. Прогресс общий с остальными уроками.</p>
-    <div class="взубр-кн" id="взубрКнопки"></div>
-  </div>
+  <a id="выборСлов" class="lesson-action"><span aria-hidden="true" class="action-icon">🐃</span><span>Учить слова этого урока</span></a>
 </section>
-
 <script>
-/* Ссылки собираем на месте: имя урока берём из адреса страницы,
-   чтобы один и тот же блок годился для всех двадцати шести. */
 (function(){
-  var файл = (location.pathname.split('/').pop() || '').replace('_interactive.html','');
-  var м = файл.match(/^([a-z]+)(\d+)$/);
-  if (!м){ document.getElementById('взубр').style.display = 'none'; return; }
-
-  var семья = м[1], номер = +м[2];
-  var первый = семья === 'polya' ? 5 : семья === 'dasha' ? 1 : 0;
-  var корень = '../zubr.html?урок=' + файл;
-
-  var html = '<a href="' + корень + '"><i>📖</i><span>Слова этого урока' +
-             '<small>только то, что разбирали здесь</small></span></a>';
-
-  if (номер > первый){
-    var подпись = семья === 'urok' ? 'уроки с 0 по ' + номер
-                : 'занятия с ' + первый + ' по ' + номер;
-    html += '<a class="второй" href="' + корень + '&повтор=1"><i>🔁</i>' +
-            '<span>Этот урок и все предыдущие<small>' + подпись + '</small></span></a>';
-  }
-  document.getElementById('взубрКнопки').innerHTML = html;
-
+  var файл = location.pathname.split('/').pop().replace('_interactive.html','');
+  document.getElementById('выборСлов').href = '../zubr.html?урок=' + encodeURIComponent(файл) + '&выбор=1';
   // ссылка в оглавление урока, чтобы не мотать страницу
   var toc = document.querySelector('.toc ol');
   if (toc){
@@ -891,36 +854,6 @@ window.ИГРЫ_ВИКТОРИНА = {"имя": "Что сказать, когд
   /* Игры в домашку (18.09). Домашку проверяет не Даша, а сам ученик, и
      после письменной части полезно прогнать те же слова в игре. Кнопки
      ставим прямо в конец блока домашки — они зовут ядро напрямую. */
-  function вДомашку() {
-    var метка = document.querySelector('.hwrow, .hw-tr-btn');
-    var секция = метка && метка.closest('section');
-    if (!секция) {
-      // уроки со мной: домашка — обычный раздел с заголовком
-      var все = document.querySelectorAll('section h2');
-      for (var i = 0; i < все.length; i++) {
-        if (/Домашк/i.test(все[i].textContent)) { секция = все[i].closest('section'); break; }
-      }
-    }
-    if (!секция || секция === корень || секция.querySelector('.иг-вдомашке')) return;
-    var коды = (ИГРЫ.какиеЕсть && ИГРЫ.какиеЕсть()) || [];
-    if (!коды.length) return;
-    var имена = { порядок:'🧩 Собери фразу', роды:'🗂 der, die, das', пропуск:'✏️ Вставь слово',
-                  картинка:'🖼 Подпиши картинку', анаграмма:'🔤 Собери слово',
-                  порядоксписка:'🔢 По порядку', парочки:'🃏 Парочки', колесо:'🎡 Колесо слов',
-                  плитки:'🎴 Плитки', книжки:'📚 Вставь в текст',
-                  скажи:'🎤 Говори вслух', диктант:'✍️ Диктант', отметь:'🖍 Отметь слова',
-                  текст:'📜 Текст по порядку', диалог:'💬 Диалог-карточки', сценарий:'🩺 Разговор с пациентом' };
-    var коробка = document.createElement('div');
-    коробка.className = 'иг-вдомашке';
-    коробка.innerHTML = '<b>🎮 Проверь себя в игре</b>' +
-      '<p>Те же слова занятия, только играть: ' + коды.length + ' игр, можно все подряд. Откроются на весь экран.</p>' +
-      '<div class="иг-вдомашке-кн">' + (window.ДОМАШКА_ОТКРЫТЬ ? '<button type="button" id="дзИзДомашки">📚 Домашка к этому уроку</button>' : '') +
-      '<button type="button" id="игИзДомашки">🎮 Игры к этому занятию</button></div>';
-    секция.appendChild(коробка);
-    коробка.querySelector('#игИзДомашки').onclick = function () { if (window.ИГРЫ_ОТКРЫТЬ) ИГРЫ_ОТКРЫТЬ(); };
-    var дз = коробка.querySelector('#дзИзДомашки'); if (дз) дз.onclick = function () { ДОМАШКА_ОТКРЫТЬ(); };
-  }
-
   /* Экран выбора: первая строка — «все игры подряд», дальше галочки; выбор помним по уроку. */
   function выбор(карта, игры, играть) {
     var ключ = 'nemeckiy_igry_vybor_' + файл, помню = null;
@@ -1048,9 +981,7 @@ window.ИГРЫ_ВИКТОРИНА = {"имя": "Что сказать, когд
       document.body.appendChild(экран);
       var вышло = ИГРЫ.старт({ корень: экран.querySelector('#игрыЭкран'), слова: д, урок: файл, база: '../', меню: выбор });
       if (!вышло) { корень.style.display = 'none'; return; }
-      var коды = ИГРЫ.какиеЕсть();
-      корень.innerHTML = '<button type="button" class="иг-пуск" id="игПуск"><i>🎮</i><span><b>Игры к этому занятию</b>' +
-        '<small>' + коды.length + ' игр на словах урока · открываются на весь экран</small></span></button>';
+      корень.innerHTML = '<button type="button" id="игПуск" class="lesson-action"><span aria-hidden="true" class="action-icon">🎮</span><span>Игры к этому занятию</span></button>';
       корень.querySelector('#игПуск').onclick = function () { открыть(); };
 
       /* 21.10.2026: «📚 Домашка к этому уроку» — у уроков с Claude (lessons/urokN): задания по одному,
@@ -1065,11 +996,14 @@ window.ИГРЫ_ВИКТОРИНА = {"имя": "Что сказать, когд
         var заданий = ДОМАШКА.старт({ корень: дзЭкран.querySelector('#дзКорень'), слова: д, урок: файл, база: '../',
           игры: function () { спрятатьДЗ(); открыть(); } });
         if (заданий) {
-          var кн = document.createElement('button');
-          кн.type = 'button'; кн.className = 'иг-пуск'; кн.style.marginBottom = '10px';
-          кн.innerHTML = '<i>📚</i><span><b>Домашка к этому уроку</b><small>' + заданий + ' заданий по одному, с проверкой · потом игры</small></span>';
-          кн.onclick = function () { открытьДЗ(); };
-          корень.insertBefore(кн, корень.firstChild);
+          var ссылка = document.createElement('a');
+          ссылка.href = '#домашка';
+          ссылка.textContent = '📚 Домашка к этому уроку';
+          ссылка.onclick = function(e){ e.preventDefault(); открытьДЗ(); };
+          var раздел = Array.from(document.querySelectorAll('.lp h2, section h2')).find(function(h){ return /домаш/i.test(h.textContent); });
+          var место = раздел ? раздел.parentElement : document.querySelector('.toc, .lp');
+          if (место) место.appendChild(ссылка);
+          else document.getElementById('упр').before(ссылка);
           дзЭкран.querySelector('#дзЗакрыть').onclick = закрытьДЗ;
           window.ДОМАШКА_ОТКРЫТЬ = function () { спрятать(); открытьДЗ(); };
         } else { дзЭкран.remove(); дзЭкран = null; }
@@ -1107,7 +1041,6 @@ window.ИГРЫ_ВИКТОРИНА = {"имя": "Что сказать, когд
       function закрыть() { спрятать(); if (location.hash === '#игры') { try { history.back(); } catch (e) {} } }
       window.ИГРЫ_ОТКРЫТЬ = открыть;
 
-      вДомашку();
       var toc = document.querySelector('.toc ol');
       if (toc) {
         var li = document.createElement('li');
