@@ -1,0 +1,144 @@
+/* Светлое стекло относится только к занятию Григория №19. */
+html body {
+  color-scheme: light;
+  --bg: #ededf0;
+  --ink: #262331;
+  --ink-muted: #514e5a;
+  --ink-faint: #635f6c;
+  --color-paper: var(--bg);
+  --color-paper-2: #e7e6eb;
+  --color-card: #ffffff99;
+  --color-ink: var(--ink);
+  --color-muted: var(--ink-muted);
+  --color-rule: #c8c4cd;
+  --color-own: #765167;
+  --color-own-ink: white;
+  --accent: #6f4663;
+  --tr: #625471;
+  --play: #654b64;
+  --play-ink: white;
+  --surface: #f5f3f6;
+  --surface-2: #ebe8ef;
+  --line: #c9c4ce;
+  color: var(--ink);
+  margin: 0;
+  padding-inline: 0;
+  background: var(--bg) !important;
+}
+body main.lp {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 800px;
+  padding-inline: 0;
+  background: transparent !important;
+}
+.lp > :is(h1, .lede, .toc) { margin-inline: max(18px, 4%); }
+body .backbar { background: #ededf0ef !important; color: var(--ink); }
+body .backbar .bb-title { color: var(--ink-muted) !important; }
+html body { --rim: 195 182 201; --panel-art: url("glass-19/lavender.webp"); }
+#section1 { --panel-art: url("glass-19/blue.webp"); }
+#section2, #взубр { --rim: 218 195 170; --panel-art: url("glass-19/peach.webp"); }
+#section3 { --panel-art: url("glass-19/mint.webp"); }
+#section4, #упр { --rim: 183 159 221; }
+#section5, #игры, #игрыЭкран { --rim: 224 167 196; --panel-art: url("glass-19/blush.webp"); }
+#section6 { --panel-art: url("glass-19/periwinkle.webp"); }
+body .lp > :is(section.block, .toc), body :is(#упр, #взубр, #игры):not(:empty) {
+  position: relative;
+  box-sizing: border-box;
+  width: calc(100% - 6px);
+  max-width: 794px;
+  margin: 14px auto 0;
+  padding: 21px max(21px, env(safe-area-inset-right)) 22px max(21px, env(safe-area-inset-left));
+  isolation: isolate;
+  border: 0 !important;
+  color: var(--ink);
+  background: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+/* Растягивается середина изображения. Углы и толщина стекла остаются исходных пропорций. */
+body .lp > :is(section.block, .toc)::before, body :is(#упр, #взубр, #игры, #игрыЭкран):not(:empty)::before {
+  content: "";
+  position: absolute;
+  inset: -2px -2px -5px;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .55;
+  border-image: var(--panel-art) 84 fill / 42px / 0 stretch;
+}
+body #игрыЭкран:not(:empty) { position: relative; isolation: isolate; padding: 18px; }
+body .lp .block h2 { font: 680 clamp(20px,5vw,25px)/1.2 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif; letter-spacing: -.035em; align-items: baseline; flex-wrap: nowrap; gap: 10px; }
+body .lp .block h2 .num { width: auto; height: auto; flex-shrink: 0; background: none !important; color: var(--ink-muted) !important; font-size: .73em; margin: 0; }
+body .lp .block p { line-height: 1.45; }
+body .lp .grid2 { grid-template-columns: 1fr; gap: 0; }
+body .lp .block :is(.wcard,.pcard,.hwbox,.grammar-box,.warn-box,.link-box), body :is(#упрКарта,.взубр-карта) {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  border-radius: 0;
+  padding-inline: 0;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+body .lp .block .grid2 > div + div { border-top: 1px solid #62566b26 !important; }
+body .lp .block .play { color: #59455e !important; background: #ffffff68 !important; box-shadow: none !important; }
+body .lp .block :is(.wcard,.pcard) .de { font-family: inherit; }
+body .lp .more-words { font: inherit; font-size: .88rem; font-weight: 600; cursor: pointer; border: 0; padding: 8px 0; background: transparent; color: #684e79; text-decoration: underline; text-underline-offset: 3px; }
+body .lp .grid2 > [hidden] { display: none; }
+#section5 h2 { gap: .55em; margin: 0 0 .45em; }
+#section5 h2 .num { width:auto; height:auto; margin:0; color:#744961 !important; background:transparent !important; }
+#section5 p { line-height:1.55; }
+#section5 .hwbox, #section5 .hw-ответ, #section5 .grammar-box {
+  border:0 !important; padding:0; box-shadow:none !important; background:none !important;
+  backdrop-filter:none; -webkit-backdrop-filter:none;
+}
+#section5 .hwbox h3 { font-family:inherit; font-weight:600; font-size:1rem; line-height:1.35; margin:1.3em 0 .35em; }
+#section5 .hwrow { display:grid; grid-template-columns: minmax(0,1fr); align-items:start; gap:0 12px; position:relative; margin:0; padding:16px 0; }
+#section5 .hwrow:has(img) { grid-template-columns:48px minmax(0,1fr); }
+#section5 .hwrow + .hwrow { border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent); }
+#section5 .hwrow img { width:48px; height:48px; object-fit:cover; border-radius:10px; }
+#section5 .n { grid-column:2; grid-row:1; position:static; min-width:0; padding:0; font-size:.75rem; color:#744961; }
+#section5 .hwrow:not(:has(img)) .n { position:static; width:auto; text-align:left; }
+#section5 .hwrow:has(img) .q { grid-column:2; grid-row:1; }
+#section5 .hwrow:has(img) .prompt { text-indent:1.55em; }
+#section5 .q { font-size:1.02rem; line-height:1.5; }
+#section5 .prompt { display:block; }
+#section5 input.fld { max-width:9ch; font:inherit; color:inherit; padding:1px 3px; border:0; border-bottom:1.5px solid #744961; border-radius:0; background:none; box-shadow:none; text-align:center; }
+#section5 input.fld:focus-visible { outline:2px solid #744961; outline-offset:2px; }
+#section5 .hw-ответ-кн, #section5 .hw-tr-btn {
+  line-height:1.25; font-family:inherit; font-size:.85rem; font-weight:600; color:#744961;
+  min-height:36px; border:0; border-radius:0; background:none; margin:0 18px 0 0; padding:2px 0; text-decoration:underline; text-underline-offset:4px;
+}
+#section5 .hw-tr, #section5 .hw-ответ { color:inherit; line-height:1.45; font-size:.92rem; margin:.2em 0 .4em; }
+#section5 .hw-why { color:#744961; font-size:.88rem; }
+#section5 .hwbox > h3 { display:none; }
+#section5 .play { color:inherit !important; background:transparent !important; box-shadow:none !important; }
+
+body .lp .block h2 { display: block; }
+body .lp .block h2 .num { margin-right: .55em; }
+body .lp .block h2 time { font-size: .65em; font-weight: 500; color: var(--ink-muted); white-space: nowrap; }
+body .lp :is(.block,.toc) { scroll-margin-top: 60px; }
+#cards4_1.compact { margin-top: 12px; }
+#cards4_1.compact .wcard { gap: 6px; padding-block: 4px; }
+#cards4_1.compact :is(.tr,img) { display: none; }
+#cards4_1.compact .txt { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 10px; }
+#cards4_1.compact .ru { color: var(--ink-muted); font: inherit; font-size: .9rem; }
+#cards4_1.compact .wcard + .wcard { border-top: 0 !important; }
+#section5 .hwrow:has(img) { grid-template-columns: 54px minmax(0,1fr); gap: 0 13px; }
+#section5 .hwrow img { width: 54px; height: 54px; }
+#section5 input.fld { max-width: 6.4ch; }
+#section5 .hw-ответ-кн, #section5 .hw-tr-btn { min-height: 44px; margin-right: 14px; }
+
+#упрКарта, #взубр .взубр-карта { padding-block: 0; color: var(--ink); }
+#упр .упр-карта :is(.упр-лид,.упр-счёт,.упр-подпись), #взубр .взубр-карта p { color: var(--ink-muted); }
+#упр :is(.упр-старт,.упр-знак,.упр-низ button), #взубр :is(.взубр-знак,.взубр-кн a), #игры .иг-пуск {
+  background: rgb(var(--rim) / .24) !important; color: var(--ink) !important; box-shadow: none !important;
+}
+#взубр .взубр-кн a i { color: inherit !important; }
+#упр :is(.упр-вар button,.упр-поле,.упр-умл button) { color: var(--ink); border-color: var(--line); background: #ffffff60; }
+#упр .верно { border-color: #527963; background-color: #e0ede4; }
+#упр .мимо { border-color: #985a68; background-color: #f2dfe5; }
+#упр .упр-шкала { background: #dcd7e3; }
+#упр .упр-шкала i { background: #9c87ad; }
+body .иг-экран { z-index: 10000; }
